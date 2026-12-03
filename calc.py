@@ -17,21 +17,3 @@ class Calculator:
             return self.a / self.b
         except ZeroDivisionError:
             return "На ноль делить нельзя"
-
-
-a = float(input("Первое число: "))
-op = input("Знак (+ - * /): ")
-b = float(input("Второе число: "))
-
-calc = Calculator(a, b)
-
-if op == "+":
-    print(calc.add())
-elif op == "-":
-    print(calc.subtract())
-elif op == "*":
-    print(calc.multiply())
-elif op == "/":
-    print(calc.divide())
-else:
-    print("Нет такого знака")
