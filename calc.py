@@ -1,28 +1,19 @@
 class Calculator:
-    def __init__(self, a, op, b):
+    def __init__(self, a, b):
         self.a = a
-        self.op = op
         self.b = b
 
-    def calculate(self):
-        if self.op == "+":
-            return self.a + self.b
-        elif self.op == "-":
-            return self.a - self.b
-        elif self.op == "*":
-            return self.a * self.b
-        elif self.op == "/":
-            try:
-                return self.a / self.b
-            except ZeroDivisionError:
-                return "На ноль делить нельзя"
-        else:
-            return "Нет такого знака"
+    def add(self):
+        return self.a + self.b
 
+    def subtract(self):
+        return self.a - self.b
 
-a = float(input("Первое число: "))
-op = input("Знак (+ - * /): ")
-b = float(input("Второе число: "))
+    def multiply(self):
+        return self.a * self.b
 
-calc = Calculator(a, op, b)
-print(calc.calculate())
+    def divide(self):
+        try:
+            return self.a / self.b
+        except ZeroDivisionError:
+            return "На ноль делить нельзя"
