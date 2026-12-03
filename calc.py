@@ -1,16 +1,37 @@
-# cпрашиваем числа и знак
-a = float(input('Первое число: '))
-op = input('Знак (+ - * /): ')
-b = float(input('Второе число: '))
+class Calculator:
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
 
-# cчитаем в зависимости от знака
-if op == '+':
-    print(a + b)
-elif op == '-':
-    print(a - b)
-elif op == '*':
-    print(a * b)
-elif op == '/':
-    print(a / b)
+    def add(self):
+        return self.a + self.b
+
+    def subtract(self):
+        return self.a - self.b
+
+    def multiply(self):
+        return self.a * self.b
+
+    def divide(self):
+        try:
+            return self.a / self.b
+        except ZeroDivisionError:
+            return "На ноль делить нельзя"
+
+
+a = float(input("Первое число: "))
+op = input("Знак (+ - * /): ")
+b = float(input("Второе число: "))
+
+calc = Calculator(a, b)
+
+if op == "+":
+    print(calc.add())
+elif op == "-":
+    print(calc.subtract())
+elif op == "*":
+    print(calc.multiply())
+elif op == "/":
+    print(calc.divide())
 else:
-    print('Нет такого знака')
+    print("Нет такого знака")
