@@ -1,28 +1,40 @@
+from exceptions import DivisionByZeroError, NegativeSquareRootError
+
+
 class Calculator:
-    def __init__(self, a, op, b):
+    def __init__(self, a, b=None):
         self.a = a
-        self.op = op
         self.b = b
 
-    def calculate(self):
-        if self.op == "+":
-            return self.a + self.b
-        elif self.op == "-":
-            return self.a - self.b
-        elif self.op == "*":
-            return self.a * self.b
-        elif self.op == "/":
-            try:
-                return self.a / self.b
-            except ZeroDivisionError:
-                return "На ноль делить нельзя"
-        else:
-            return "Нет такого знака"
+    def add(self):
+        return self.a + self.b
 
+    def subtract(self):
+        return self.a - self.b
 
-a = float(input("Первое число: "))
-op = input("Знак (+ - * /): ")
-b = float(input("Второе число: "))
+    def multiply(self):
+        return self.a * self.b
 
-calc = Calculator(a, op, b)
-print(calc.calculate())
+    def check_zero(self):
+        if self.b == 0:
+            raise DivisionByZeroError("На ноль делить нельзя")
+
+    def divide(self):
+        self.check_zero()
+        return self.a / self.b
+
+    def floor_divide(self):
+        self.check_zero()
+        return self.a // self.b
+
+    def remainder(self):
+        self.check_zero()
+        return self.a % self.b
+
+    def power(self):
+        return self.a ** self.b
+
+    def square_root(self):
+        if self.a < 0:
+            raise NegativeSquareRootError("Нет корня из отрицательного числа")
+        return self.a ** 0.5
